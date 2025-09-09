@@ -1,0 +1,87 @@
+{
+  "name": "kymera-browser",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Kymera Browser - Minimalist Web3-compatible desktop browser (Electron + TypeScript)",
+  "main": "dist/main/main.js",
+  "author": "",
+  "license": "MIT",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build:main": "tsc -p tsconfig.main.json",
+    "build:preload": "tsc -p tsconfig.preload.json",
+    "build:renderer": "webpack --config webpack.renderer.config.js",
+    "build": "npm run build:main && npm run build:preload && npm run build:renderer && npm run copy-assets",
+    "start": "npm run build && electron .",
+    "dev": "concurrently \"npm:watch:*\" \"electron .\"",
+    "watch:main": "tsc -w -p tsconfig.main.json",
+    "watch:preload": "tsc -w -p tsconfig.preload.json",
+    "watch:renderer": "webpack --config webpack.renderer.config.js --watch",
+    "copy-assets": "node scripts/copyAssets.cjs",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder",
+    "dist:win": "electron-builder --win --x64 --arm64"
+  },
+  "dependencies": {
+  "i18next": "^23.11.4",
+  "react-i18next": "^13.2.2",
+    "electron-updater": "^6.3.9",
+    "electron-window-state": "^5.0.3",
+    "react": "^18.3.1",
+  "react-dom": "^18.3.1",
+  "@walletconnect/ethereum-provider": "^2.11.0",
+  "@walletconnect/modal": "^2.6.2"
+  },
+  "devDependencies": {
+    "@types/node": "^20.16.5",
+    "@types/react": "^18.3.5",
+    "@types/react-dom": "^18.3.0",
+    "concurrently": "^8.2.2",
+    "copy-webpack-plugin": "^11.0.0",
+    "css-loader": "^7.1.2",
+    "electron": "^30.0.9",
+    "electron-builder": "^24.13.3",
+    "html-webpack-plugin": "^5.5.3",
+    "style-loader": "^4.0.0",
+    "ts-loader": "^9.5.1",
+    "tslib": "^2.7.0",
+    "typescript": "^5.5.4",
+    "webpack": "^5.93.0",
+    "webpack-cli": "^5.1.4",
+    "webpack-dev-server": "^5.0.4"
+  },
+  "build": {
+    "appId": "com.kymera.browser",
+    "productName": "Kymera Browser",
+    "files": [
+      "dist/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "directories": {
+      "buildResources": "assets"
+    },
+    "publish": [
+      {
+        "provider": "generic",
+        "url": "${env.KYMERA_UPDATES_URL}"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64", "arm64"]
+        }
+      ],
+      "publisherName": "Kymera",
+      "artifactName": "Kymera-${version}-${arch}.${ext}",
+      "icon": "assets/icon.ico"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": false
+    }
+  }
+}
